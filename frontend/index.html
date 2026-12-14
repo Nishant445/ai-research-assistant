@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResearchAI — Intelligent Research Workspace</title>
+
+    <link rel="stylesheet" href="/static/css/styles.css">
+
+    <script src="/static/js/markdown.js" defer></script>
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">R</div>
+
+                <div>
+                    <h2>ResearchAI</h2>
+                    <p>Research Intelligence</p>
+                </div>
+            </div>
+
+            <div class="navigation">
+
+                <p class="nav-label">WORKSPACE</p>
+
+                <button id="new-research-btn" class="nav-item active">
+                    <span>＋</span>
+                    New Research
+                </button>
+
+                <button id="history-btn" class="nav-item">
+                    <span>◷</span>
+                    Research History
+                </button>
+
+                <a href="/docs" class="nav-item" target="_blank" rel="noopener noreferrer">
+                    <span>⌘</span>
+                    API Documentation
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+
+                <p class="nav-label">SYSTEM STATUS</p>
+
+                <div class="system-status">
+                    <span id="status-dot" class="status-dot"></span>
+
+                    <span id="system-status">
+                        Checking connection...
+                    </span>
+                </div>
+
+                <p class="version">ResearchAI v1.0</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Workspace -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <p>Workspace / Research</p>
+
+                <span class="topbar-label">
+                    AI Research Assistant
+                </span>
+
+            </header>
+
+
+            <section id="research-view">
+
+                <!-- Hero -->
+
+                <section class="hero">
+
+                    <span class="eyebrow">
+                        MULTI-AGENT INTELLIGENCE
+                    </span>
+
+                    <h1>
+                        Research beyond
+                        <span>the surface.</span>
+                    </h1>
+
+                    <p>
+                        Transform complex questions into structured,
+                        source-backed research reports using
+                        specialized AI agents.
+                    </p>
+
+                </section>
+
+
+                <!-- Research Form -->
+
+                <section class="panel research-panel">
+
+                    <div class="section-heading">
+                        <h2>Start your research</h2>
+
+                        <p>
+                            Define a topic or question to explore.
+                        </p>
+                    </div>
+
+                    <form id="research-form">
+
+                        <label for="research-topic">
+                            Research topic
+                        </label>
+
+                        <textarea id="research-topic" name="topic" minlength="5" maxlength="500"
+                            placeholder="e.g. Applications and challenges of artificial intelligence in financial services"
+                            required></textarea>
+
+                        <div class="form-meta">
+
+                            <span>
+                                Be specific for better research results.
+                            </span>
+
+                            <span id="character-count">
+                                0 / 500
+                            </span>
+
+                        </div>
+
+                        <button type="submit" id="generate-btn" class="primary-btn">
+                            Generate Research
+                            <span>→</span>
+                        </button>
+
+
+                        <div class="example-topics">
+
+                            <p>Try an example topic</p>
+
+                            <div class="example-topic-list">
+
+                                <button type="button" class="example-topic"
+                                    data-topic="Applications and challenges of AI in financial services">
+                                    AI in Finance
+                                </button>
+
+                                <button type="button" class="example-topic"
+                                    data-topic="The impact of artificial intelligence on healthcare">
+                                    AI in Healthcare
+                                </button>
+
+                                <button type="button" class="example-topic"
+                                    data-topic="Challenges and opportunities in renewable energy adoption">
+                                    Renewable Energy
+                                </button>
+
+                                <button type="button" class="example-topic"
+                                    data-topic="Cybersecurity challenges in modern cloud computing">
+                                    Cloud Security
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                    </form>
+
+                    <div id="error-message" class="error-message" role="alert" hidden>
+                    </div>
+
+                </section>
+
+
+                <!-- Agent Pipeline -->
+
+                <section class="pipeline-section">
+
+                    <div class="section-heading">
+                        <h2>Research pipeline</h2>
+
+                        <p>
+                            Four specialized agents working together.
+                        </p>
+                    </div>
+
+                    <div class="agent-grid">
+
+                        <article class="agent-card">
+
+                            <div class="agent-number">01</div>
+
+                            <h3>Planner</h3>
+
+                            <p>
+                                Decomposes your topic into focused
+                                research objectives.
+                            </p>
+
+                        </article>
+
+                        <article class="agent-card">
+
+                            <div class="agent-number">02</div>
+
+                            <h3>Researcher</h3>
+
+                            <p>
+                                Collects, ranks and deduplicates
+                                relevant online evidence.
+                            </p>
+
+                        </article>
+
+                        <article class="agent-card">
+
+                            <div class="agent-number">03</div>
+
+                            <h3>Writer</h3>
+
+                            <p>
+                                Synthesizes findings into a
+                                structured research report.
+                            </p>
+
+                        </article>
+
+                        <article class="agent-card">
+
+                            <div class="agent-number">04</div>
+
+                            <h3>Reviewer</h3>
+
+                            <p>
+                                Evaluates report quality, citations
+                                and evidence coverage.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Results -->
+
+                <section id="results-section" class="panel results-panel">
+
+                    <div class="section-heading">
+                        <h2>Research results</h2>
+                    </div>
+
+                    <div id="empty-state" class="empty-state">
+
+                        <div class="empty-icon">◎</div>
+
+                        <h3>Your research begins here</h3>
+
+                        <p>
+                            Submit a research topic to generate
+                            your first report.
+                        </p>
+
+                    </div>
+
+                    <div id="loading-state" class="empty-state" role="status" hidden>
+
+                        <div class="spinner"></div>
+
+                        <h3>Research in progress</h3>
+
+                        <p>
+                            Our agents are processing your topic.
+                        </p>
+
+                    </div>
+
+                    <div id="report-result" hidden></div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Research History -->
+
+
+            <section id="history-view" hidden>
+
+                <div class="hero">
+
+                    <span class="eyebrow">
+                        RESEARCH LIBRARY
+                    </span>
+
+                    <h1>Research history</h1>
+
+                    <p>
+                        Access previously generated research reports
+                        and download your research documents.
+                    </p>
+
+                </div>
+
+                <div class="history-toolbar">
+
+                    <input type="search" id="history-search" placeholder="Search research reports..."
+                        aria-label="Search research reports">
+
+                    <button type="button" id="refresh-history-btn" class="secondary-btn">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div id="history-count" class="history-count" aria-live="polite">
+                    0 reports
+                </div>
+
+                <div id="history-list" class="history-list" aria-live="polite">
+                </div>
+
+                <section id="saved-report-view" class="panel saved-report-panel" hidden>
+                </section>
+
+            </section>
+
+
+
+            <footer class="main-footer">
+
+                <p>
+                    ResearchAI — Powered by Gemini,
+                    Tavily and LangGraph.
+                </p>
+
+                <p>
+                    AI-generated research should be independently verified.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

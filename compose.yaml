@@ -1,0 +1,40 @@
+
+services:
+
+  research-app:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: ai-research-assistant:latest
+
+    env_file:
+      - .env
+
+    environment:
+      REPORTS_DIR: /app/reports
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - ./reports:/app/reports
+
+    restart: unless-stopped
+
+    healthcheck:
+
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"
+
+      interval: 30s
+
+      timeout: 10s
+
+      retries: 3
+
+      start_period: 15s
